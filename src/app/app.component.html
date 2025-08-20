@@ -1,2 +1,30 @@
-<app-home/>
+<div class="text-center py-8">
+  <div
+    class="shadow-sm my-5 p-8 max-w-6xl mx-auto border rounded-md border-gray-300"
+  >
+    <h1 class="text-4xl font-bold mb-2">Dynamic Form Interface</h1>
+    <p class="text-gray-600">
+      Create records with multiple validated forms and view records
+    </p>
 
+    <div class="flex flex-col lg:px-20 py-10 max-w-xl mx-auto w-full">
+      <label class="mb-2 text-lg font-bold">Number of Forms</label>
+      <input
+        type="number"
+        class="block w-full text-center rounded-md border border-gray-300 bg-transparent px-3 py-4 text-sm placeholder:text-gray-400 focus:outline-none"
+        inputMode="numeric"
+        [formControl]="formLength"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-6 mb-20 lg:grid-cols-3 max-w-6xl mx-auto">
+    @for(f of formsArray; track $index){
+      <app-form />
+    }
+  </div>
+
+  <div class="mx-5 max-w-6xl overflow-x-auto lg:mx-auto border border-gray-300 rounded-md">
+    <app-record-table />
+  </div>
+</div>
