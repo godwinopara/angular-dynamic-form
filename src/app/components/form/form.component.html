@@ -1,4 +1,4 @@
-<!-- Enhanced form styling with beautiful design using semantic tokens -->
+
 <form
   [formGroup]="recordForm"
   (ngSubmit)="submitForm()"
@@ -20,6 +20,7 @@
       class="w-full bg-input border border-border rounded-lg px-4 py-3 text-foreground placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200 hover:border-accent/50"
     />
     <!-- FullName Error Styling -->
+
     @if(recordForm.get('fullName')?.invalid && recordForm.get('fullName')?.touched){
     <p class="text-red-700 text-xs flex items-center gap-1 mt-1">
       <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
@@ -47,6 +48,7 @@
         class="w-full bg-input border border-border rounded-lg pl-8 pr-4 py-3 text-foreground placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200 hover:border-accent/50"
       />
     </div>
+
     <!-- Enhanced error styling -->
     @if(recordForm.get('amount')?.invalid &&
     recordForm.get('amount')?.touched){
